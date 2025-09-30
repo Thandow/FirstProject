@@ -7,6 +7,8 @@ import org.openqa.selenium.support.FindBy;
 public class LoginPage {
     WebDriver driver;
 
+    @FindBy(id ="login-heading")
+    WebElement LoginHeading_id;
     @FindBy(id = "login-email")
     WebElement LoginUsername_id;
     @FindBy(id = "login-password")
@@ -17,11 +19,14 @@ public class LoginPage {
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
-    public void enterUsername() {
-        LoginUsername_id.sendKeys("Thandow@gmail.com");
+    public void verifyHeading() {
+        LoginHeading_id.isDisplayed();
     }
-    public void enterPassword() {
-        LoginPassword_id.sendKeys("Thandow7");
+    public void enterUsername(String email) {
+        LoginUsername_id.sendKeys(email);
+    }
+    public void enterPassword(String password) {
+        LoginPassword_id.sendKeys(password);
     }
     public void clickLogin() {
         LoginSubmitBtn_id.click();
